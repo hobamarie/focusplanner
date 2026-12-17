@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Planner by Noëlle</title>
+<meta name="description" content="Focus Planner : des outils simples pour fixer tes prix, gérer ton argent et organiser ta vie. Planner 2027, Budget Planner, STOCK INVEST et ressources gratuites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+/* VOICE warm, confident brand page for a women's planning and money brand from Abidjan
+   IDEA the Focus Planner itself: pink spiral covers, nude pages, a ribbon bookmark, stickers
+   PICTURE two planners (rose and noir nude) drawn in SVG, stacked with a budget envelope and a phone showing STOCK INVEST
+   COLOUR rose poudré ground for the hero, crème pages, framboise accent, chocolat ink
+   TYPE Playfair Display titles, Montserrat text, Great Vibes only for the word Focus
+   LAYOUT laptop: title and buttons left, planners right; phone: title, picture, buttons, then one section per band */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f1,#1b1311);--rose:light-dark(#f4c6d0,#3d2329);--nude:light-dark(#efdfd1,#2c201b);--card:light-dark(#ffffff,#271b18);--ink:light-dark(#3e2723,#f6e9e2);--mute:light-dark(#76574f,#c9b1a8);--acc:light-dark(#c2185b,#ff6fa3);--line:light-dark(#ead9cf,#46332d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:inherit}
+.in{max-width:1180px;margin:auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--rose) 92%,transparent);backdrop-filter:blur(8px);padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font:700 20px "Playfair Display",serif;text-decoration:none;white-space:nowrap}
+.logo em{font:400 30px "Great Vibes",cursive;color:var(--acc);font-style:normal;margin-right:4px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{background:var(--card)}
+.hero{background:var(--rose);padding-top:clamp(24px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,58px);text-wrap:balance;margin-bottom:16px}
+.hero p{font-size:18px;max-width:34ch;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--acc)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:focus-visible,.links a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.art{position:relative;margin:0;width:100%;max-width:440px;justify-self:center;aspect-ratio:3/4}
+.art img{width:100%;height:100%;object-fit:cover;object-position:center 35%;border-radius:28px;box-shadow:14px 14px 0 var(--acc);display:block}
+.art figcaption{position:absolute;left:16px;bottom:16px;right:16px;width:fit-content;max-width:calc(100% - 32px);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}
+.sec-h{display:grid;gap:8px;margin-bottom:28px;max-width:62ch}
+.sec-h h2{font-size:clamp(30px,4vw,42px)}
+.sec-h p{margin:0;color:var(--mute);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:10px;align-content:start}
+.card h3{font-size:24px}
+.card p{margin:0}
+.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.tag{justify-self:start;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--rose);color:var(--ink)}
+.tag.new{background:var(--acc);color:#fff}
+.card .btn{justify-self:start;margin-top:6px;min-height:44px;font-size:15px}
+.feat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,2vw,22px);margin-bottom:18px}
+.gal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.gal figure{position:relative;margin:0;border-radius:16px;overflow:hidden;background:var(--nude)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .g1{grid-column:1/-1;aspect-ratio:16/10}
+.gal .g2,.gal .g3{aspect-ratio:4/5}
+.gal .g2 img{object-position:center 40%}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+.ftx{display:grid;gap:12px;align-content:center;padding:6px}
+.ftx h3{font-size:clamp(28px,3.4vw,36px)}
+.ftx p{margin:0}
+.ftx ul{margin:0;padding-left:18px;color:var(--mute)}
+.ftx .btn{min-height:44px;font-size:15px}
+.ftx a:not(.btn),.how a{color:var(--acc);font-weight:600}
+.ico{width:56px;height:56px}
+.free{background:var(--nude)}
+.free .card{border:2px dashed color-mix(in srgb,var(--acc) 45%,var(--line))}
+.kw{font-weight:700;color:var(--acc)}
+.me .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.photo{margin:0 auto;width:100%;max-width:380px;aspect-ratio:4/5}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:28px;display:block;box-shadow:-14px 14px 0 var(--rose)}
+.me h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}
+.me p{margin:0 0 12px;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:18px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.facts b{display:block;font:700 18px "Playfair Display",serif}
+.facts small{color:var(--mute);font-size:14px}
+.how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;counter-reset:s}
+.how li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.how li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;font:700 18px Montserrat,sans-serif;margin-bottom:10px}
+.how h3{font-size:20px;margin-bottom:6px}
+.how p{margin:0;font-size:15px}
+footer{background:var(--ink);color:var(--bg)}
+footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+footer h2{font-size:clamp(28px,4vw,40px);color:var(--bg);margin-bottom:10px}
+footer p{margin:0 0 16px}
+footer .btn{background:var(--rose);color:#3e2723;border-color:var(--rose)}
+.contact{display:grid;gap:10px;font-size:15px}
+.contact a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:600}
+.contact svg{flex:none}
+.copy{font-size:13px;opacity:.75;margin-top:28px;grid-column:1/-1}
+@media(max-width:760px){.feat,.hero .in,.me .in,footer .in{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:340px;margin:auto}.hero p{max-width:none}.links{display:none}.photo{max-width:300px}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+ <a class="logo" href="#top"><em>Focus</em>Planner</a>
+ <div class="links"><a href="#outils">Mes outils</a><a href="#gratuit">Gratuit</a><a href="#moi">Qui suis-je</a><a href="#commander">Commander</a></div>
+ <a class="btn" href="https://wa.me/2250789570929?text=Bonjour%20No%C3%ABlle%2C%20je%20viens%20de%20ton%20site%20Focus%20Planner." rel="noopener">WhatsApp</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="in">
+ <div>
+  <h1>Organise ta vie, tes finances et ton business</h1>
+  <p>J'aide les femmes qui entreprennent à fixer leurs prix, gérer leur argent et s'organiser, avec des outils simples.</p>
+  <div class="btns">
+   <a class="btn" href="https://wa.me/c/22589570929" rel="noopener">Voir le catalogue</a>
+   <a class="btn alt" href="#gratuit">Mes ressources gratuites</a>
+  </div>
+  <p class="note">Commande et livraison sur WhatsApp · +225 07 89 57 09 29</p>
+ </div>
+ <figure class="art"><img src="planner.jpg" alt="MarieNoëlle avec le Focus Planner 2027, version rose" width="863" height="1280"><figcaption>Focus Planner 2027 · rose ou noir nude</figcaption></figure>
+</div></header>
+
+<section class="band" id="outils"><div class="in">
+ <div class="sec-h"><h2>Mes outils</h2><p>Pour t'organiser, suivre ton argent et piloter ton business, sans te compliquer la vie.</p></div>
+ 
+ <article class="feat">
+  <div class="gal">
+   <figure class="g1"><img src="kit-rose.jpg" alt="Coffret Focus Planner rose avec stickers et étiquettes de statut" width="900" height="581" loading="lazy"><figcaption>Version rose</figcaption></figure>
+   <figure class="g2"><img src="noir.jpg" alt="Focus Planner 2027 version noir nude, tenu à la main" width="800" height="843" loading="lazy"><figcaption>Version noir nude</figcaption></figure>
+   <figure class="g3"><img src="kit-noir.jpg" alt="Coffret noir nude avec feutres, stickers et étiquettes urgent, en cours" width="720" height="828" loading="lazy"><figcaption>Le coffret</figcaption></figure>
+  </div>
+  <div class="ftx">
+   <span class="tag new">Édition 2027</span>
+   <h3>Focus Planner 2027</h3>
+   <p>Le planner pensé pour les femmes qui ont plusieurs casquettes : maman, entrepreneure, salariée, étudiante. Pour t'organiser, suivre ton argent et avancer vers tes objectifs sans t'oublier.</p>
+   <ul><li>Bilan de l'année et lettre à soi-même</li><li>Vision board et planificateur d'objectifs</li><li>Pages jour, semaine, mois</li><li>Budget et suivi des dépenses</li><li>En coffret, avec stickers, étiquettes de statut et feutres selon le kit choisi</li></ul>
+   <div class="btns"><a class="btn" href="https://wa.me/c/22589570929" rel="noopener">Voir le catalogue</a><a class="btn alt" href="https://wa.me/2250789570929?text=Bonjour%20No%C3%ABlle%2C%20j%27ai%20une%20question%20sur%20le%20Focus%20Planner%202027." rel="noopener">Poser une question</a></div>
+  </div>
+ </article>
+ <div class="grid">
+  <article class="card">
+   <span class="tag">Finances perso</span>
+   <h3>Budget Planner</h3>
+   <p>Le kit pour reprendre le contrôle de ton argent avec la méthode des enveloppes.</p>
+   <ul><li>Classeur effet marbre</li><li>Enveloppes budgétaires réutilisables</li><li>Étiquettes et fiche de budget mensuel</li></ul>
+   <a class="btn" href="https://wa.me/c/22589570929" rel="noopener">Le commander</a>
+  </article>
+  <article class="card">
+   <span class="tag new">Application</span>
+   <h3>STOCK INVEST</h3>
+   <p>Ton business dans une seule application : achats, stock, ventes, marge et compta, sur ton téléphone.</p>
+   <ul><li>Pour les boutiques, l'import et les instituts</li><li>Produits qui partent, produits qui dorment</li><li>Tes vrais chiffres, sans cahier</li></ul>
+   <a class="btn" href="https://wa.me/2250789570929?text=STOCK" rel="noopener">Essai gratuit 14 jours</a>
+  </article>
+ </div>
+</div></section>
+
+<section class="band free" id="gratuit"><div class="in">
+ <div class="sec-h"><h2>Gratuit pour toi</h2><p>Des ressources offertes pour avancer dès aujourd'hui.</p></div>
+ <div class="grid">
+  <article class="card">
+   <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="6" width="36" height="44" rx="6" fill="#c2185b"/><rect x="16" y="13" width="24" height="10" rx="2" fill="#f4c6d0"/><g fill="#fff"><circle cx="19" cy="31" r="3"/><circle cx="28" cy="31" r="3"/><circle cx="37" cy="31" r="3"/><circle cx="19" cy="41" r="3"/><circle cx="28" cy="41" r="3"/><circle cx="37" cy="41" r="3"/></g></svg>
+   <h3>Calculateur de prix de revient</h3>
+   <p>Tu fais des prestations ? Découvre ce que te coûte vraiment une cliente et le prix à demander pour gagner de l'argent.</p>
+   <a class="btn" href="https://claude.ai/artifact/P6nracbnqWpJRKj69mbKHi" rel="noopener">Calculer mon prix</a>
+  </article>
+  <article class="card">
+   <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="44" height="40" rx="6" fill="#efdfd1" stroke="#c9a27c"/><rect x="11" y="13" width="15" height="13" rx="2" fill="#e5578f"/><rect x="30" y="13" width="15" height="9" rx="2" fill="#c2185b"/><rect x="11" y="30" width="15" height="13" rx="2" fill="#b98aa6"/><rect x="30" y="26" width="15" height="17" rx="2" fill="#f4c6d0"/></svg>
+   <h3>Guide Vision Board</h3>
+   <p>La méthode pas à pas pour créer ton vision board 2027 à la maison.</p>
+   <p>Gratuit, à télécharger tout de suite.</p>
+   <a class="btn" href="https://drive.google.com/file/d/1Do46wgwf5dB7fqVT-9M7QUzdRBwHPAWv/view?usp=drive_web" rel="noopener">Télécharger le guide</a>
+  </article>
+  <article class="card">
+   <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="#3e2723"/><path d="M18 36l7-10 6 6 8-12" fill="none" stroke="#f4c6d0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <span class="tag new">11 au 23 janvier</span>
+   <h3>Bootcamp Audit Business 2027</h3>
+   <p>10 jours pour faire le bilan de ton business : ton contenu et ta marque, puis ton stock et tes vrais chiffres. Kit de prompts offert.</p>
+   <p>Écris <span class="kw">AUDIT</span> sur WhatsApp pour t'inscrire.</p>
+   <a class="btn" href="https://wa.me/2250789570929?text=AUDIT" rel="noopener">M'inscrire</a>
+  </article>
+ </div>
+</div></section>
+
+<section class="band me" id="moi"><div class="in">
+ <figure class="photo"><img src="noelle.jpg" alt="Portrait de MarieNoëlle Hoba, fondatrice de Focus Planner" width="720" height="1259" loading="lazy"></figure>
+ <div>
+  <h2>Qui suis-je ?</h2>
+  <p>Je suis MarieNoëlle, entrepreneure à Abidjan, formée en finance et comptabilité. Je gère une boutique beauté, un institut et la marque Focus Planner.</p>
+  <p>Le Focus Planner est né d'un besoin personnel : m'organiser avec plusieurs casquettes sans m'oublier. Aujourd'hui, je partage mes outils et mes méthodes pour que tu fixes des prix justes, que tu saches où va ton argent et que tu avances vers tes objectifs.</p>
+  <div class="facts">
+   <div><b>Depuis 2024</b><small>Focus Planner chaque année</small></div>
+   <div><b>Finance et compta</b><small>ma formation</small></div>
+   <div><b>3 activités</b><small>gérées avec mes propres outils</small></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band how" id="commander"><div class="in">
+ <div class="sec-h"><h2>Comment commander</h2><p>Tout se passe sur WhatsApp, simplement.</p></div>
+ <ol>
+  <li><h3>Choisis ton produit</h3><p>Regarde le <a href="https://wa.me/c/22589570929" rel="noopener">catalogue WhatsApp</a>, puis écris-moi avec le produit voulu et ta ville ou ton pays.</p></li>
+  <li><h3>Je te réponds</h3><p>Prix, couleurs disponibles et livraison selon l'endroit où tu te trouves.</p></li>
+  <li><h3>Tu reçois ta commande</h3><p>Après le paiement, ta commande est préparée avec soin et t'est envoyée.</p></li>
+ </ol>
+</div></section>
+
+<footer class="band"><div class="in">
+ <div>
+  <h2>On reste en contact ?</h2>
+  <p>Une question, une commande, une inscription : écris-moi.</p>
+  <a class="btn" href="https://wa.me/2250789570929?text=Bonjour%20No%C3%ABlle%2C%20je%20viens%20de%20ton%20site%20Focus%20Planner." rel="noopener">Écrire sur WhatsApp</a>
+ </div>
+ <div class="contact">
+  <a href="https://wa.me/2250789570929" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp : +225 07 89 57 09 29</a>
+  <a href="https://www.tiktok.com/@focusplanner0" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.3 1.6 3.7 3.9 3.9v2.6a6.8 6.8 0 0 1-3.8-1.2v5.6a5.6 5.6 0 1 1-5.6-5.6h.4v2.7a2.9 2.9 0 1 0 2.5 2.9V3z"/></svg>TikTok : @focusplanner0</a>
+ </div>
+ <p class="copy">© 2026 Focus Planner by MarieNoëlle Hoba · Abidjan, Côte d'Ivoire</p>
+</div></footer>
+</body>
+</html>
