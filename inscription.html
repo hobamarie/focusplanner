@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance en ligne Focus Planner · Inscription</title>
+<meta name="description" content="Inscris-toi à la séance en ligne offerte pour apprendre à bien utiliser ton Focus Planner et préparer 2027. Choisis la date qui te convient.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f1,#1b1311);--rose:light-dark(#f4c6d0,#3d2329);--nude:light-dark(#efdfd1,#2c201b);--card:light-dark(#ffffff,#271b18);--ink:light-dark(#3e2723,#f6e9e2);--mute:light-dark(#76574f,#c9b1a8);--acc:light-dark(#c2185b,#ff6fa3);--line:light-dark(#ead9cf,#46332d);--err:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif}
+h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:inherit}
+nav{background:var(--rose);padding:10px max(5vw,16px)}
+nav .in{max-width:720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font:700 20px "Playfair Display",serif;text-decoration:none;white-space:nowrap}
+.logo em{font:400 30px "Great Vibes",cursive;color:var(--acc);font-style:normal;margin-right:4px}
+.back{font-weight:600;font-size:14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+header{background:var(--rose);padding:24px max(5vw,16px) 40px}
+header .in,main{max-width:720px;margin:auto}
+header h1{font-size:clamp(32px,6vw,48px);margin-bottom:12px;text-wrap:balance}
+header p{margin:0 0 8px;font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.pills li{background:var(--bg);font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px}
+main{padding:28px max(5vw,16px) 56px}
+form,.done{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);display:grid;gap:22px;margin-top:-56px}
+.f{display:grid;gap:6px}
+label,legend{font-weight:700}
+legend{padding:0;margin-bottom:6px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.hint{font-size:14px;color:var(--mute);font-weight:400}
+.req{color:var(--acc)}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.opt{display:flex;align-items:center;gap:12px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-height:48px;font-weight:500;cursor:pointer}
+.opt:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--rose) 45%,var(--bg))}
+.opt input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}
+.opt b{font-weight:700}
+.consent{align-items:flex-start;font-size:15px}
+.consent input{margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--acc);color:#fff;font:700 16px Montserrat,sans-serif;text-decoration:none;border:2px solid var(--acc);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{margin:0;font-weight:600;color:var(--err)}
+.msg:empty{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;justify-items:center}
+.done h2{font-size:clamp(26px,5vw,34px)}
+.done p{margin:0;max-width:44ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:0 16px 32px}
+</style>
+</head>
+<body>
+<nav><div class="in">
+ <a class="logo" href="./"><em>Focus</em>Planner</a>
+ <a class="back" href="./">← Retour au site</a>
+</div></nav>
+
+<header><div class="in">
+ <h1>Séance en ligne offerte : bien utiliser ton Focus Planner</h1>
+ <p>1h30 sur Google Meet pour prendre en main ton planner et préparer ton année 2027.</p>
+ <p>Coche toutes les dates qui te conviennent : je garde celle qui arrange le plus de monde et je t'envoie le lien sur WhatsApp.</p>
+ <ul class="pills"><li>Offerte</li><li>Google Meet</li><li>Début janvier 2027</li></ul>
+</div></header>
+
+<main>
+ <form id="inscription" novalidate>
+  <div class="f">
+   <label for="nom">Prénom et nom <span class="req" aria-hidden="true">*</span></label>
+   <input id="nom" name="nom" type="text" autocomplete="name" required maxlength="120">
+  </div>
+  <div class="f">
+   <label for="whatsapp">Numéro WhatsApp <span class="req" aria-hidden="true">*</span> <span class="hint">avec l'indicatif, ex. +225 07 00 00 00 00</span></label>
+   <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="+225">
+  </div>
+  <div class="f">
+   <label for="ville">Ville</label>
+   <input id="ville" name="ville" type="text" autocomplete="address-level2" maxlength="80">
+  </div>
+  <fieldset>
+   <legend>As-tu déjà un Focus Planner ?</legend>
+   <label class="opt"><input type="radio" name="planner" value="Oui, le 2027">Oui, le 2027</label>
+   <label class="opt"><input type="radio" name="planner" value="Oui, le 2026">Oui, le 2026</label>
+   <label class="opt"><input type="radio" name="planner" value="Oui, une version plus ancienne">Oui, une version plus ancienne</label>
+   <label class="opt"><input type="radio" name="planner" value="Pas encore">Pas encore</label>
+  </fieldset>
+  <fieldset id="dates">
+   <legend>Quelles dates te conviennent ? <span class="req" aria-hidden="true">*</span> <span class="hint">heure d'Abidjan, plusieurs choix possibles</span></legend>
+   <label class="opt"><input type="checkbox" name="dates" value="Mercredi 6 janvier 19h"><span><b>Mercredi 6 janvier</b> à 19h</span></label>
+   <label class="opt"><input type="checkbox" name="dates" value="Samedi 9 janvier 10h"><span><b>Samedi 9 janvier</b> à 10h</span></label>
+   <label class="opt"><input type="checkbox" name="dates" value="Samedi 9 janvier 16h"><span><b>Samedi 9 janvier</b> à 16h</span></label>
+   <label class="opt"><input type="checkbox" name="dates" value="Dimanche 10 janvier 16h"><span><b>Dimanche 10 janvier</b> à 16h</span></label>
+   <label class="opt"><input type="checkbox" name="dates" value="Aucune de ces dates"><span>Aucune de ces dates</span></label>
+  </fieldset>
+  <div class="f">
+   <label for="apprendre">Qu'aimerais-tu apprendre pendant la séance ?</label>
+   <textarea id="apprendre" name="apprendre" maxlength="600"></textarea>
+  </div>
+  <div class="f">
+   <label for="objectif">Ton objectif numéro 1 pour 2027</label>
+   <input id="objectif" name="objectif" type="text" maxlength="200">
+  </div>
+  <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" type="text" tabindex="-1" autocomplete="off"></div>
+  <label class="opt consent"><input type="checkbox" name="accord" value="Oui" required><span>J'accepte de recevoir le lien et les rappels de la séance sur WhatsApp <span class="req" aria-hidden="true">*</span></span></label>
+  <p class="msg" id="msg" role="alert"></p>
+  <button class="btn" type="submit" id="envoyer">Je m'inscris</button>
+ </form>
+
+ <section class="done" id="merci" hidden tabindex="-1">
+  <h2>Merci, ton inscription est bien reçue 💖</h2>
+  <p>Je t'envoie la date retenue et le lien Google Meet sur WhatsApp. En attendant, rejoins la communauté Focus Planner.</p>
+  <div class="btns">
+   <a class="btn" href="https://chat.whatsapp.com/FWch305jUex6J5vq93n2kb" rel="noopener">Rejoindre la communauté</a>
+   <a class="btn alt" href="./">Retour au site</a>
+  </div>
+ </section>
+</main>
+
+<footer>© 2026 Focus Planner by MarieNoëlle Hoba · Abidjan, Côte d'Ivoire</footer>
+
+<script>
+// Adresse de l'application Google Apps Script qui range les réponses dans Google Sheets.
+const ADRESSE_REPONSES = "";
+
+const form = document.getElementById("inscription");
+const msg = document.getElementById("msg");
+const bouton = document.getElementById("envoyer");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  msg.textContent = "";
+  const nom = form.nom.value.trim();
+  const tel = form.whatsapp.value.trim();
+  const dates = form.querySelectorAll('input[name="dates"]:checked');
+  if (!nom) { msg.textContent = "Écris ton prénom et ton nom."; form.nom.focus(); return; }
+  if (tel.replace(/\D/g, "").length < 8) { msg.textContent = "Écris ton numéro WhatsApp avec l'indicatif."; form.whatsapp.focus(); return; }
+  if (!dates.length) { msg.textContent = "Coche au moins une date."; form.querySelector('input[name="dates"]').focus(); return; }
+  if (!form.accord.checked) { msg.textContent = "Coche la case pour recevoir le lien sur WhatsApp."; form.accord.focus(); return; }
+  if (!ADRESSE_REPONSES) { msg.textContent = "Les inscriptions ouvrent très bientôt. Reviens dans un moment 💖"; return; }
+
+  bouton.disabled = true;
+  bouton.textContent = "Envoi en cours…";
+  try {
+    await fetch(ADRESSE_REPONSES, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) });
+    form.hidden = true;
+    const merci = document.getElementById("merci");
+    merci.hidden = false;
+    merci.focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    msg.textContent = "L'envoi n'a pas marché. Vérifie ta connexion et réessaie.";
+    bouton.disabled = false;
+    bouton.textContent = "Je m'inscris";
+  }
+});
+</script>
+</body>
+</html>
